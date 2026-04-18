@@ -1,0 +1,12 @@
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "mlops-model"
+  namespace: mlops-prod
+spec:
+  predictor:
+    containers:
+    - name: kserve-container
+      image: AWS_ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/mlops-app:latest
+      ports:
+      - containerPort: 8000

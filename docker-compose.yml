@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=models/model.pkl
+    volumes:
+      - ./models:/app/models
+  
+  mlflow:
+    image: bitnami/mlflow:latest
+    ports:
+      - "5000:5000"

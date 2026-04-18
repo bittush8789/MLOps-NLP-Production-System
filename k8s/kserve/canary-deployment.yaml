@@ -1,0 +1,13 @@
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "mlops-model-canary"
+  namespace: mlops-prod
+spec:
+  predictor:
+    canaryTrafficPercent: 20
+    containers:
+    - name: kserve-container
+      image: AWS_ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/mlops-app:v2
+      ports:
+      - containerPort: 8000

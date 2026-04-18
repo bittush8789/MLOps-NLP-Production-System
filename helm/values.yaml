@@ -1,0 +1,18 @@
+replicaCount: 3
+
+image:
+  repository: AWS_ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/mlops-app
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  hosts:
+    - host: mlops.example.com
+      paths:
+        - path: /
+          pathType: Prefix
